@@ -47,3 +47,11 @@ test('employee details never fabricate attendance or performance facts in local 
   assert.match(card, /No verified activity data/);
   assert.match(card, /attendance and performance backend is not connected/i);
 });
+
+test('employee dialog uses native modal focus and handles Escape through the close callback', async () => {
+  const modal = await readFile(new URL('../src/components/common/Modal.tsx', import.meta.url), 'utf8');
+  assert.match(modal, /<dialog\b/);
+  assert.match(modal, /\.showModal\(\)/);
+  assert.match(modal, /aria-labelledby=\{titleId\}/);
+  assert.match(modal, /onCancel=\{[\s\S]*?\.preventDefault\(\)[\s\S]*?onClose\(\)/);
+});
